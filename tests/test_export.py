@@ -40,7 +40,8 @@ class ExportTests(TempHomeTestCase):
     def test_writes_only_inside_override_dir(self):
         export_dashboard.export()
         self.assertTrue((paths.DASHBOARD_DIR / "data.json").exists())
-        self.assertTrue(str(paths.DASHBOARD_DIR).startswith(str(self.tmp)))
+        # resolve() both sides: on Windows CI the temp dir may be an 8.3 short path (RUNNER~1).
+        self.assertTrue(paths.DASHBOARD_DIR.resolve().is_relative_to(self.tmp.resolve()))
 
 
 if __name__ == "__main__":

@@ -132,7 +132,8 @@ ENTRY_NAME = "argo_human.py"
 def entry_name_ok(argv0: str) -> bool:
     """The permission "ask" rules match the command text ``*argo_human*``: a renamed copy would
     slip past them, so the script refuses to run under any other file name (exact, case-sensitive)."""
-    return Path(str(argv0 or "")).name == ENTRY_NAME
+    # Split on both separators so a Windows-style path is handled the same way on every OS.
+    return str(argv0 or "").replace("\\", "/").rsplit("/", 1)[-1] == ENTRY_NAME
 
 
 if __name__ == "__main__":
