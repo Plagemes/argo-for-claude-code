@@ -1,0 +1,11 @@
+cache/
+quarantine/
+__pycache__/
+*.pyc
+PAUSED
+memory/*
+!memory/.gitkeep
+dashboard/*.json
+dashboard/artifact_url.txt
+memory/*.lock
+constitution.lock

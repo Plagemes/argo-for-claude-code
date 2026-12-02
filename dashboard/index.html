@@ -1,0 +1,225 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0; }
+.ar { font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1100px; margin: 0 auto; padding: var(--cds-pad-lg) 16px var(--cds-pad-xl); }
+.ar * { box-sizing: border-box; }
+.ar-head { border-left: 4px solid var(--color-ok); padding-left: var(--cds-pad-md); margin-bottom: var(--cds-gap-lg); }
+.ar-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; letter-spacing: .01em; }
+.ar-lede { margin: 4px 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.ar-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.ar-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--cds-gap-sm); margin-bottom: var(--cds-gap-lg); }
+.ar-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-width: 0; }
+.ar-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+.ar-v { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
+.ar-v small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ar-meter { height: 6px; border-radius: 3px; background: var(--color-border-line); margin-top: 8px; overflow: hidden; }
+.ar-meter i { display: block; height: 100%; width: 0; background: var(--color-ok); }
+.ar-meter i.warn { background: var(--color-warn); }
+.ar-meter i.bad { background: var(--color-bad); }
+.ar-sec { margin-bottom: var(--cds-gap-xl); }
+.ar-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 2px; }
+.ar-sec .ar-sub { margin: 0 0 var(--cds-gap-sm); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ar-tw { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-panel); }
+.ar table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.ar table.wide { min-width: 760px; }
+.ar th { text-align: left; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .05em; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.ar td { padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ar tr:last-child td { border-bottom: 0; }
+.ar td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ar th.num { text-align: right; }
+.ar td.sum { color: var(--color-fg-muted); min-width: 240px; }
+.ar a.repo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ar a.repo:hover { text-decoration-color: var(--color-ok); }
+.ar .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+.ar .pill, .ar .chip { display: inline-block; font-size: var(--cds-font-size-caption); padding: 1px 8px; white-space: nowrap; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); }
+.ar .pill { border-radius: 999px; }
+.ar .chip { border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ar .t-ok { color: var(--color-ok); border-color: var(--color-ok); }
+.ar .t-warn { color: var(--color-warn); border-color: var(--color-warn); }
+.ar .t-bad { color: var(--color-bad); border-color: var(--color-bad); }
+.ar .ar-msg { margin: 0; padding: var(--cds-pad-lg); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.ar .ar-msg b { display: block; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+.ar-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ar [hidden] { display: none !important; }
+@media print { .ar-tw { overflow: visible; } .ar table.wide { min-width: 0; } }
+</style>
+
+<main class="ar" id="argo-radar">
+  <header class="ar-head" id="top">
+    <h1 class="ar-title">Argo Radar</h1>
+    <p class="ar-lede">Watching GitHub for tools that help Claude Code: <b data-draw="val" data-fmt="int" data-source="status" data-field="catalog_size" data-row="0">—</b> projects tracked, <b data-draw="val" data-fmt="int" data-source="status" data-field="adopted" data-row="0">—</b> adopted so far, over <b data-draw="val" data-fmt="int" data-source="status" data-field="cycles" data-row="0">—</b> cycles.</p>
+  </header>
+
+  <section class="ar-strip" id="status" aria-label="System status">
+    <div class="ar-card"><div class="ar-k">Cycles</div><div class="ar-v" data-draw="val" data-fmt="int" data-source="status" data-field="cycles" data-row="0">—</div></div>
+    <div class="ar-card"><div class="ar-k">Catalog</div><div class="ar-v" data-draw="val" data-fmt="int" data-source="status" data-field="catalog_size" data-row="0">—</div></div>
+    <div class="ar-card"><div class="ar-k">Adopted</div><div class="ar-v" data-draw="val" data-fmt="int" data-source="status" data-field="adopted" data-row="0">—</div></div>
+    <div class="ar-card">
+      <div class="ar-k">Tokens this month</div>
+      <div class="ar-v"><span data-draw="val" data-fmt="int" data-source="status" data-field="month_spend" data-row="0">—</span> <small>of <span data-draw="val" data-fmt="int" data-source="status" data-field="budget" data-row="0">—</span></small></div>
+      <div class="ar-meter" role="img" aria-label="Month token spend against the monthly budget"><i data-draw="meter"></i></div>
+    </div>
+    <div class="ar-card"><div class="ar-k">Paused</div><div class="ar-v" data-draw="val" data-fmt="text" data-source="status" data-field="paused" data-row="0">—</div></div>
+  </section>
+
+  <section class="ar-sec" id="projects">
+    <h2>Top projects</h2>
+    <p class="ar-sub">Ranked by score, or by prescore until a project has been evaluated.</p>
+    <div class="ar-tw" data-wrap>
+      <table class="wide" data-source="top" data-row-key="full_name">
+        <thead><tr>
+          <th data-field="full_name" data-kind="repo">Repository</th>
+          <th data-field="stars" data-kind="num" class="num">Stars</th>
+          <th data-field="score" data-kind="num" class="num">Score</th>
+          <th data-field="prescore" data-kind="num" class="num">Prescore</th>
+          <th data-field="kind" data-kind="text">Kind</th>
+          <th data-field="risk" data-kind="pill">Risk</th>
+          <th data-field="verdict" data-kind="chip">Verdict</th>
+          <th data-field="summary" data-kind="sum">Summary</th>
+        </tr></thead>
+        <tbody data-draw="tbl"></tbody>
+      </table>
+    </div>
+    <p class="ar-msg" data-msg="loading" hidden>Loading projects…</p>
+    <p class="ar-msg" data-msg="error" hidden><b>Projects did not load</b>The data file could not be read. Refresh the dashboard, or re-run the export.</p>
+    <p class="ar-msg" data-msg="empty" hidden><b>No projects yet</b>The radar has not recorded any candidates. They appear here after the first scan.</p>
+  </section>
+
+  <section class="ar-sec" id="adopted">
+    <h2>Adopted and quarantined tools</h2>
+    <p class="ar-sub">Low-risk skills Argo installed on its own, and anything held back by the risk check.</p>
+    <div class="ar-tw" data-wrap>
+      <table data-source="adopted" data-row-key="full_name">
+        <thead><tr>
+          <th data-field="full_name" data-kind="mono">Tool</th>
+          <th data-field="state" data-kind="chip">State</th>
+          <th data-field="kind" data-kind="text">Kind</th>
+          <th data-field="source" data-kind="text">Via</th>
+          <th data-field="ts" data-kind="date">When</th>
+        </tr></thead>
+        <tbody data-draw="tbl"></tbody>
+      </table>
+    </div>
+    <p class="ar-msg" data-msg="loading" hidden>Loading…</p>
+    <p class="ar-msg" data-msg="error" hidden><b>This list did not load</b>Refresh the dashboard, or re-run the export.</p>
+    <p class="ar-msg" data-msg="empty" hidden><b>Nothing adopted yet</b>Argo adopts a skill only when its risk is low and its score is high enough. Quarantined projects show up here too.</p>
+  </section>
+
+  <section class="ar-sec" id="decisions">
+    <h2>Recent decisions</h2>
+    <p class="ar-sub">The latest verdicts, newest first, from you and from Argo.</p>
+    <div class="ar-tw" data-wrap>
+      <table class="wide" data-source="decisions" data-row-key="ts,full_name">
+        <thead><tr>
+          <th data-field="ts" data-kind="date">When</th>
+          <th data-field="full_name" data-kind="mono">Project</th>
+          <th data-field="decision" data-kind="chip">Decision</th>
+          <th data-field="source" data-kind="text">By</th>
+          <th data-field="reason" data-kind="sum">Reason</th>
+        </tr></thead>
+        <tbody data-draw="tbl"></tbody>
+      </table>
+    </div>
+    <p class="ar-msg" data-msg="loading" hidden>Loading…</p>
+    <p class="ar-msg" data-msg="error" hidden><b>Decisions did not load</b>Refresh the dashboard, or re-run the export.</p>
+    <p class="ar-msg" data-msg="empty" hidden><b>No decisions recorded</b>Adopt, reject, watch and rollback decisions will be listed here as they happen.</p>
+  </section>
+
+  <section class="ar-sec" id="evolution">
+    <h2>Self-evolution history</h2>
+    <p class="ar-sub">Changes Argo proposed to its own rules and code, with their estimated token cost.</p>
+    <div class="ar-tw" data-wrap>
+      <table class="wide" data-source="evolutions" data-row-key="ts">
+        <thead><tr>
+          <th data-field="ts" data-kind="date">When</th>
+          <th data-field="tokens_est" data-kind="num" class="num">Tokens</th>
+          <th data-field="detail" data-kind="sum">Detail</th>
+        </tr></thead>
+        <tbody data-draw="tbl"></tbody>
+      </table>
+    </div>
+    <p class="ar-msg" data-msg="loading" hidden>Loading…</p>
+    <p class="ar-msg" data-msg="error" hidden><b>History did not load</b>Refresh the dashboard, or re-run the export.</p>
+    <p class="ar-msg" data-msg="empty" hidden><b>No self-changes yet</b>Argo has not modified itself. Each proposal, test result and rollback will appear here.</p>
+  </section>
+
+  <p class="ar-foot">Data as of <span data-draw="val" data-fmt="date" data-source="status" data-field="generated_at" data-row="0">—</span>. Repository text comes from GitHub and is untrusted.</p>
+</main>
+
+<script>
+(function () {
+  var fmtInt = d3.format(',');
+  function safeUrl(u) { return /^https?:\/\//i.test(u) ? u : null; }
+  function fmtDate(s) { s = String(s || ''); return s ? s.replace('T', ' ').slice(0, 16) + ' UTC' : '—'; }
+  function rowsOf(id) {
+    var g = dash.data(id);
+    return { st: g.status, rows: g.status === 'ok' && Array.isArray(g.data) ? g.data : [] };
+  }
+  function tone(kind, v) {
+    v = String(v || '').toLowerCase();
+    if (kind === 'pill') return v === 'low' ? 't-ok' : (v === 'medium' || v === 'med') ? 't-warn' : (v === 'high' || v === 'critical') ? 't-bad' : '';
+    if (/^(adopted|auto-adopt|auto-adopted|adopt)$/.test(v)) return 't-ok';
+    if (/^(quarantined|quarantine|rejected|reject|rolled-back|rollback)$/.test(v)) return 't-bad';
+    if (/^(watch)$/.test(v)) return 't-warn';
+    return '';
+  }
+
+  dash.draw('val', function (el) {
+    var d = dash.data(el.dataset.source);
+    var row = d.status === 'ok' && d.data ? d.data[+el.dataset.row || 0] : null;
+    var v = row ? row[el.dataset.field] : null;
+    if (v === null || v === undefined || v === '') { el.textContent = '—'; return; }
+    var f = el.dataset.fmt;
+    el.textContent = f === 'int' ? fmtInt(+v) : f === 'date' ? fmtDate(v) : String(v);
+  });
+
+  dash.draw('meter', function (bar) {
+    var d = dash.data('status');
+    var r = d.status === 'ok' && d.data && d.data[0];
+    var pct = r && +r.budget > 0 ? Math.min(100, 100 * (+r.month_spend || 0) / +r.budget) : 0;
+    bar.style.width = pct + '%';
+    bar.className = pct >= 90 ? 'bad' : pct >= 70 ? 'warn' : '';
+  });
+
+  dash.draw('tbl', function (tbody) {
+    var table = tbody.closest('table');
+    var sec = table.closest('section');
+    var res = rowsOf(table.dataset.source);
+    var cols = Array.prototype.map.call(table.querySelectorAll('th[data-field]'), function (th) {
+      return { f: th.dataset.field, k: th.dataset.kind || 'text' };
+    });
+    var rows = res.rows;
+    tbody.replaceChildren();
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      cols.forEach(function (c) {
+        var td = document.createElement('td');
+        var v = r[c.f];
+        var s = v === null || v === undefined || v === '' ? '' : String(v);
+        if (c.k === 'repo') {
+          var href = safeUrl(String(r.url || ''));
+          if (href) { var a = document.createElement('a'); a.className = 'repo'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = s; td.appendChild(a); }
+          else { td.className = 'mono'; td.textContent = s; }
+        } else if (c.k === 'num') {
+          td.className = 'num'; td.textContent = s === '' ? '—' : (Number.isInteger(+s) ? fmtInt(+s) : (+s).toFixed(2));
+        } else if (c.k === 'pill' || c.k === 'chip') {
+          if (s) { var sp = document.createElement('span'); sp.className = c.k + ' ' + tone(c.k, s); sp.textContent = s; td.appendChild(sp); } else td.textContent = '—';
+        } else if (c.k === 'sum') {
+          td.className = 'sum'; td.textContent = s || '—';
+        } else if (c.k === 'mono') {
+          td.className = 'mono'; td.textContent = s || '—';
+        } else if (c.k === 'date') {
+          td.textContent = fmtDate(s);
+        } else td.textContent = s || '—';
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    var state = res.st === 'loading' ? 'loading' : (res.st === 'error' || res.st === 'missing') ? 'error' : (res.st === 'ok' && !rows.length) ? 'empty' : (res.st === 'ok' ? 'rows' : 'none');
+    Array.prototype.forEach.call(sec.querySelectorAll('[data-msg]'), function (m) { m.hidden = m.dataset.msg !== state; });
+    var wrap = sec.querySelector('[data-wrap]');
+    if (wrap) wrap.hidden = state !== 'rows';
+  });
+})();
+</script>

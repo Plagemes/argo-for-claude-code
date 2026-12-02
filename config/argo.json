@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "autonomy_level": 4,
+  "user_stacks": [],
+  "radar": {
+    "queries": [
+      {"id": "cc-skills", "q": "claude code skills", "min_stars": 50},
+      {"id": "cc-agents", "q": "claude code subagents", "min_stars": 50},
+      {"id": "cc-plugins", "q": "claude code plugin", "min_stars": 30},
+      {"id": "cc-hooks", "q": "claude code hooks", "min_stars": 30},
+      {"id": "mcp-servers", "q": "mcp server", "min_stars": 300},
+      {"id": "topic-claude-code", "q": "topic:claude-code", "min_stars": 50},
+      {"id": "topic-mcp", "q": "topic:mcp-server", "min_stars": 200},
+      {"id": "token-efficiency", "q": "llm token optimization context", "min_stars": 200}
+    ],
+    "per_query_limit": 30,
+    "top_n": 10,
+    "reevaluate_after_days": 30,
+    "cache_ttl_hours": 168,
+    "max_pushed_age_days": 180,
+    "readme_excerpt_chars": 1500
+  },
+  "weights": {
+    "stars": 0.35,
+    "velocity": 0.25,
+    "recency": 0.25,
+    "license": 0.15
+  },
+  "final_score_mix": {"prescore": 0.6, "llm_utility": 0.4},
+  "adopt": {
+    "min_score": 7.5,
+    "min_stars": 500,
+    "min_repo_age_days": 90,
+    "max_pushed_age_days": 120,
+    "max_risk": "low",
+    "auto_kinds": [],
+    "allow_trusted_code": false,
+    "trusted_owners": ["anthropics", "modelcontextprotocol", "github", "microsoft", "vercel", "cloudflare", "supabase", "stripe"],
+    "max_auto_adoptions_per_cycle": 1,
+    "quarantine_days": 7
+  },
+  "evolve": {
+    "every_n_cycles": 4,
+    "min_decisions_for_eval": 5
+  },
+  "budget": {
+    "monthly_tokens": 600000,
+    "cycle_tokens": 60000
+  },
+  "license_allowlist": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "0BSD", "Unlicense"]
+}
