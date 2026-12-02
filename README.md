@@ -4,7 +4,7 @@
 
 **An autonomous companion for Claude Code that finds what is worth adopting and stops you from rebuilding what already exists.**
 
-[![Tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/tests.yml)
+[![Tests](https://github.com/Plagemes/argo-for-claude-code/actions/workflows/tests.yml/badge.svg)](https://github.com/Plagemes/argo-for-claude-code/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-brightgreen.svg)](#contributing)
@@ -113,7 +113,7 @@ Never install or run a tool found this way without my explicit approval.
 **Install**
 
 ```bash
-git clone https://github.com/OWNER/REPO.git argo
+git clone https://github.com/Plagemes/argo-for-claude-code.git argo
 cd argo
 python install.py
 ```
